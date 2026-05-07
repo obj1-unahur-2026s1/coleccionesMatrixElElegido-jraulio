@@ -113,4 +113,44 @@ object nave {
   method losQueNoSonElElegido() {
     return pasajeros.filter({p => !p.esElegido()})
   }
+
+  method estaEquilibrada() {
+    return self.elDeMayorVitalidad().vitalidad() <= self.elDeMenorVitalidad().vitalidad() * 2
+  }
+
+  method elDeMenorVitalidad() {
+    return pasajeros.min({p => p.vitalidad()})
+  }
+
+  method pasajerosValiosos() {
+    return pasajeros.filter({p => p.vitalidad() >= 5 })
+  }
+
+  method pasajerosAlHorno() {
+    return pasajeros.any({p => p.vitalidad == 0})
+  }
+
+  method todosPuedenContraUnAgente() {
+    return pasajeros.all({p => p.vitalidad() > 2})
+  }
+
+  method vitalidadPromedio() {
+    return pasajeros.average({p => p.vitalidad()})
+  }
+
+  method cuantosTienenVitalidadPar() {
+    return pasajeros.count({p => p.vitalidad().even()})
+  }
+
+  method simulacroDeCombate() {
+    pasajeros.forEach({p => p.saltar() p.saltar() p.saltar()})
+  }
+
+  method vitalidades() {
+    return pasajeros.map({ p => p.vitalidad()})
+  }
+
+  method ordenarPasajeros() {
+    pasajeros.sortBy({p1, p2 => p1.vitalidad() < p2.vitalidad()})
+  }
 }
